@@ -1,25 +1,29 @@
-from math import sqrt
+"""Test pour vérifier si un nombre est premier."""
 
-#### Fonction secondaire
+import math
 
 
 def isprime(p):
+    """Vérifie si un entier p est un nombre premier."""
+    if p < 2:
+        return False
 
-    # votre code ici
-
-    pass
-
-#### Fonction principale
+    for d in range(2, int(math.sqrt(p)) + 1):
+        if p % d == 0:
+            return False
+        return True
 
 
 def main():
+    """Fonction principale : teste la fonction isprime."""
+    print(5, isprime(5))
+    print(83, isprime(83))
+    print(991, isprime(991))
 
-    # vos appels à la fonction secondaire ici
-
-    for n in range(100):
-        if isprime(n):
-            print(n, end=", ")
-
+    print("Nombres premiers < 100 :")
+    for i in range(100):
+        if isprime(i):
+            print(i, end=" ")
     print()
 
 
